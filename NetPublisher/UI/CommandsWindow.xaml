@@ -1,0 +1,92 @@
+<Window x:Class="NetPublisher.UI.CommandsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Comandi"
+        Width="720" Height="640"
+        MinWidth="640" MinHeight="520"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Background="{DynamicResource Theme.Background}"
+        Foreground="{DynamicResource Theme.Foreground}">
+  <Grid Margin="8">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Style="{DynamicResource Theme.Card}" BorderThickness="1" Padding="4">
+      <TabControl x:Name="tabsCommands">
+        <TabItem Header="Git"
+                 ToolTip="Script CLI per i bottoni Git. Percorsi in Preferenze → Programmi.">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4">
+            <StackPanel>
+              <TextBlock Style="{DynamicResource Theme.Muted}" Margin="0,0,0,8" TextWrapping="Wrap"
+                         Text="Una riga = un comando terminale (senza shell). Prefisso opzionale «git ». Variabili: {remote} {branch} {message} {readmeEn} {readmeIt} {file} {url}." />
+              <TextBlock Text="Init" Style="{DynamicResource Theme.Muted}" FontWeight="SemiBold" Margin="0,0,0,8" />
+              <TextBox x:Name="txtGitScriptInit" AcceptsReturn="True"
+                       TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MinHeight="48" Height="Auto"
+                       MaxHeight="400"
+                       VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+                       Margin="0,0,0,8" FontFamily="Consolas" ToolTip="Eseguito se manca .git. Default: init" />
+              <TextBlock Style="{DynamicResource Theme.Muted}" Margin="0,0,0,8" TextWrapping="Wrap"
+                         Text="Poi (C#): remote se URL impostato · checkout -B branch." />
+              <TextBlock Text="Aggiorna" Style="{DynamicResource Theme.Muted}" FontWeight="SemiBold" Margin="0,0,0,8" />
+              <TextBox x:Name="txtGitScriptUpdate" AcceptsReturn="True"
+                       TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MinHeight="56" Height="Auto"
+                       MaxHeight="400"
+                       VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+                       Margin="0,0,0,8" FontFamily="Consolas"
+                       ToolTip="Dopo checkout branch. Es. fetch {remote} poi pull --ff-only {remote} {branch}" />
+              <TextBlock Style="{DynamicResource Theme.Muted}" Margin="0,0,0,8" TextWrapping="Wrap"
+                         Text="Prima (C#): allinea branch locale. Variabili: {remote} {branch}." />
+              <TextBlock Text="Stato" Style="{DynamicResource Theme.Muted}" FontWeight="SemiBold" Margin="0,0,0,8" />
+              <TextBox x:Name="txtGitScriptStatus" AcceptsReturn="True"
+                       TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MinHeight="56" Height="Auto"
+                       MaxHeight="400"
+                       VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+                       Margin="0,0,0,8" FontFamily="Consolas" ToolTip="Es. status e remote -v" />
+              <TextBlock Text="Pubblica sorgenti (script legacy)" Style="{DynamicResource Theme.Muted}" FontWeight="SemiBold" Margin="0,0,0,8" />
+              <TextBox x:Name="txtGitScriptTransfer" AcceptsReturn="True"
+                       TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MinHeight="100" Height="Auto"
+                       MaxHeight="400"
+                       VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+                       Margin="0,0,0,8" FontFamily="Consolas"
+                       ToolTip="Non usato da Distribuisci sorgenti (svuota e ripubblica è fisso nel codice)." />
+              <TextBlock Style="{DynamicResource Theme.Muted}" TextWrapping="Wrap"
+                         Text="Distribuisci sorgenti fa sempre svuota e ripubblica (checkout orphan + add -A + force push). Questo script non viene più eseguito; resta solo per riferimento/ripristino." />
+            </StackPanel>
+          </ScrollViewer>
+        </TabItem>
+      </TabControl>
+    </Border>
+    <DockPanel Grid.Row="1" Margin="0,8,0,0" LastChildFill="False">
+      <Button x:Name="btnResetCommands" DockPanel.Dock="Left" MinWidth="140"
+              Click="btnResetCommands_Click"
+              ToolTip="Ripristina script Git ai default (FTP non toccato).">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="&#xE72C;" FontFamily="{DynamicResource Theme.IconFontFamily}" FontSize="14" Margin="0,0,6,0" VerticalAlignment="Center" />
+          <TextBlock Text="Ripristina standard" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <Button x:Name="btnCancel" MinWidth="90" Margin="0,0,8,0"
+                IsCancel="True" Click="btnCancel_Click"
+                ToolTip="Chiude senza salvare.">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="&#xE711;" FontFamily="{DynamicResource Theme.IconFontFamily}" FontSize="14" Margin="0,0,6,0" VerticalAlignment="Center" />
+            <TextBlock Text="Annulla" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <Button x:Name="btnSave" MinWidth="90" IsDefault="True"
+                Style="{DynamicResource Theme.AccentButton}"
+                Click="btnSave_Click"
+                ToolTip="Salva in NetPublisher.db e applica subito.">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="&#xE74E;" FontFamily="{DynamicResource Theme.IconFontFamily}" FontSize="14" Margin="0,0,6,0" VerticalAlignment="Center" />
+            <TextBlock Text="Salva" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </DockPanel>
+  </Grid>
+</Window>

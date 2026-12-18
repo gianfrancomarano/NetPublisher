@@ -1,0 +1,21 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Window / Page - Plus -->
+  <!-- Gli stili impliciti NON valgono per classi derivate (es. MainWindow : Window).
+       TemaFinestra assegna questi stili con chiave a ogni Window e Page derivata. -->
+  <Style x:Key="Theme.WindowStyle" TargetType="Window">
+    <Setter Property="FontFamily" Value="{DynamicResource Theme.FontFamily}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Theme.FontSize}"/>
+    <Setter Property="Background" Value="{DynamicResource Theme.Shell.Gradient}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Theme.Shell.Foreground}"/>
+  </Style>
+  <Style TargetType="Window" BasedOn="{StaticResource Theme.WindowStyle}"/>
+
+  <Style x:Key="Theme.PageStyle" TargetType="Page">
+    <Setter Property="FontFamily" Value="{DynamicResource Theme.FontFamily}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Theme.FontSize}"/>
+    <Setter Property="Background" Value="{DynamicResource Theme.Shell.Gradient}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Theme.Shell.Foreground}"/>
+  </Style>
+  <Style TargetType="Page" BasedOn="{StaticResource Theme.PageStyle}"/>
+</ResourceDictionary>

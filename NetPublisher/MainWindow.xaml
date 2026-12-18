@@ -1,0 +1,586 @@
+<theme:ThemedWindow x:Class="NetPublisher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:theme="clr-namespace:CustomWPFControls;assembly=CustomWPFControls"
+        xmlns:ui="clr-namespace:NetPublisher.UI"
+        Title="NetPublisher"
+        BrandAccent="Publisher"
+        Subtitle="Il manager delle pubblicazioni dei tuoi progetti in un unico flusso"
+        Width="1100" Height="740" MinWidth="900" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Icon="pack://application:,,,/Resources/app.ico"
+        Loaded="MainWindow_Loaded" ContentRendered="MainWindow_ContentRendered"
+        Closing="MainWindow_Closing">
+    <theme:ThemedWindow.TitleBarContent>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Button x:Name="btnHeaderUpdate" Style="{DynamicResource Theme.DangerButton}" Click="btnHeaderUpdate_Click"
+                    ToolTip="Aggiornamento disponibile: avvia subito CheckUpdate"
+                    Margin="0,0,8,0" Visibility="Collapsed" />
+            <Button x:Name="btnHeaderLicense" Style="{DynamicResource Theme.ShellDarkButton}"
+                    Content="Licenza" Click="btnHeaderLicense_Click"
+                    ToolTip="Stato licenza SoftStore, importazione e attivazione su questa postazione"
+                    Margin="0,0,8,0" VerticalAlignment="Center" />
+            <Menu x:Name="menuHeader" Style="{DynamicResource Theme.ShellMenu}"
+                  VerticalAlignment="Center" Margin="0,0,4,0">
+                <Menu.Resources>
+                    <Style TargetType="MenuItem" BasedOn="{StaticResource Theme.ShellMenuItem}"/>
+                </Menu.Resources>
+                <MenuItem Header="Menu">
+                    <MenuItem Header="Autentica GitHub…" Click="btnHeaderAuthenticateGitHub_Click"
+                              ToolTip="Inserisci/verifica Personal Access Token GitHub su questa postazione (Connessioni → Git)." />
+                    <MenuItem Header="Comandi" Click="btnHeaderCommands_Click"
+                              ToolTip="Script e percorsi Git" />
+                    <MenuItem Header="Connessioni" Click="btnHeaderConnections_Click"
+                              ToolTip="Connessioni FTP e Git (credenziali condivise)" />
+                    <MenuItem Header="Preferenze" Click="btnHeaderPreferences_Click"
+                              ToolTip="Preferenze applicazione" />
+                    <MenuItem x:Name="mnuDeleteProfile" Header="Elimina profilo" Click="btnDeleteProfile_Click"
+                              ToolTip="Elimina il profilo soluzione corrente da NetPublisher" />
+                    <MenuItem Header="Aiuto" Click="btnHeaderHelp_Click" ToolTip="Manuale utente" />
+                </MenuItem>
+            </Menu>
+        </StackPanel>
+    </theme:ThemedWindow.TitleBarContent>
+
+    <Grid x:Name="ShellRoot">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{DynamicResource Theme.ContentPanel}">
+            <Border Padding="4">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border x:Name="pnlSolution" Grid.Row="0" Margin="0,0,0,8" Padding="8,6" Style="{DynamicResource Theme.Card}" BorderThickness="1" CornerRadius="{DynamicResource Theme.CornerRadius}">
+                        <Grid Grid.IsSharedSizeScope="True">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="Caption" />
+                                <ColumnDefinition Width="2*" MinWidth="360" />
+                                <ColumnDefinition Width="*" MinWidth="280" />
+                                <ColumnDefinition Width="Auto" MinWidth="140" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Riga 0: soluzione ampia + Salva / Salva come / Pubblica Sul Sito a sinistra -->
+                            <TextBlock x:Name="lblSolutionCaption" Grid.Row="0" Grid.Column="0" Text="Soluzione"
+                                       Style="{DynamicResource Theme.Muted}"
+                                       VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <ComboBox x:Name="cmbSolutions" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center"
+                                      Margin="0,0,10,0"
+                                      SelectionChanged="cmbSolutions_SelectionChanged"
+                                      ToolTipService.ShowOnDisabled="True" />
+                            <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                <Button x:Name="btnSave" Style="{DynamicResource Theme.AccentButton}" Content="Salva" MinWidth="88" Margin="0,0,6,0"
+                                        Click="btnSave_Click" ToolTip="Salva profilo" />
+                                <Button x:Name="btnSaveAs" Style="{DynamicResource Theme.AccentButton}" Content="Salva come…" MinWidth="108" Margin="0,0,6,0"
+                                        Click="btnSaveAs_Click" ToolTip="Salva il profilo con un altro nome" />
+                                <Button x:Name="btnDeleteProfile" Content="Elimina profilo" MinWidth="108"
+                                        Click="btnDeleteProfile_Click"
+                                        ToolTip="Elimina il profilo soluzione corrente da NetPublisher" />
+                            </StackPanel>
+                            <Button x:Name="btnPublishToSite" Grid.Row="0" Grid.Column="3"
+                                    Style="{DynamicResource Theme.AccentButton}" Content="Pubblica OnLine" MinWidth="132"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center"
+                                    Visibility="Collapsed"
+                                    Click="btnPublishOnline_Click"
+                                    ToolTip="Apre il gestore schede OnLine (LocalStore.json)" />
+
+                            <!-- Riga 1: azioni soluzione | tab visibili -->
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Azioni" Style="{DynamicResource Theme.Muted}"
+                                       VerticalAlignment="Center" Margin="0,6,10,0" />
+                            <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,6,0,0" VerticalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="16" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" MinWidth="80" />
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="btnOpenSolution" Grid.Column="0" Content="Apri .sln" MinWidth="84" Padding="8,4"
+                                        Click="btnOpenSolution_Click" />
+                                <Button x:Name="btnReload" Grid.Column="1" Content="Ricarica" MinWidth="80" Margin="6,0,0,0" Padding="8,4"
+                                        Click="btnReload_Click" />
+                                <Button x:Name="btnOpenStatusline" Grid.Column="2" Content="Cartella soluzione" MinWidth="132" Margin="6,0,0,0" Padding="8,4"
+                                        Click="btnOpenStatusline_Click"
+                                        ToolTip="Apre in Esplora file la cartella della soluzione selezionata" />
+                                <Button x:Name="btnOpenInVisualStudio" Grid.Column="3" Content="Apri in VS" MinWidth="88" Margin="6,0,0,0" Padding="8,4"
+                                        Click="btnOpenInVisualStudio_Click"
+                                        ToolTip="Apre la soluzione corrente in Visual Studio" />
+                                <Border Grid.Column="4" Width="1" Background="{DynamicResource Theme.Border}" Opacity="0.85"
+                                        Margin="4,2" VerticalAlignment="Stretch" />
+                                <TextBlock Grid.Column="5" Text="Tab" Style="{DynamicResource Theme.Muted}"
+                                           VerticalAlignment="Center" Margin="0,0,8,0"
+                                           ToolTip="Tab mostrati nel profilo (esclusi da Distribuisci se disattivati)" />
+                                <StackPanel Grid.Column="6" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <CheckBox x:Name="chkShowTabCopia" Content="Copia Locale" Margin="0,0,10,0"
+                                              Checked="chkShowTab_Changed" Unchecked="chkShowTab_Changed"
+                                              ToolTip="Mostra o nasconde il tab Copia Locale (escluso da Distribuisci se nascosto)" />
+                                    <CheckBox x:Name="chkShowTabCompleto" Content="Completo" Margin="0,0,10,0"
+                                              Checked="chkShowTab_Changed" Unchecked="chkShowTab_Changed"
+                                              ToolTip="Mostra o nasconde il tab Completo nel profilo (escluso da Distribuisci se nascosto)" />
+                                    <CheckBox x:Name="chkShowTabCompresso" Content="Compresso" Margin="0,0,10,0"
+                                              Checked="chkShowTab_Changed" Unchecked="chkShowTab_Changed"
+                                              ToolTip="Mostra o nasconde il tab Compresso nel profilo (escluso da Distribuisci se nascosto)" />
+                                    <CheckBox x:Name="chkShowTabGit" Content="GitHub"
+                                              Checked="chkShowTab_Changed" Unchecked="chkShowTab_Changed"
+                                              ToolTip="Mostra o nasconde il tab GitHub nel profilo (escluso da Distribuisci se nascosto)" />
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Riga 2: path, progetto, profilo | Pubblica -->
+                            <TextBlock x:Name="lblPathCaption" Grid.Row="2" Grid.Column="0" Text="Path"
+                                       Style="{DynamicResource Theme.Muted}"
+                                       VerticalAlignment="Center" Margin="0,8,10,0" />
+                            <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,8,0" VerticalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" MinWidth="140" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" MinWidth="52" />
+                                    <ColumnDefinition Width="1.4*" MinWidth="100" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" MinWidth="52" />
+                                    <ColumnDefinition Width="1.2*" MinWidth="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="txtSolutionPath" Grid.Column="0" VerticalAlignment="Center"
+                                         LostFocus="txtSolutionPath_LostFocus"
+                                         KeyDown="txtSolutionPath_KeyDown"
+                                         ToolTip="Percorso file .sln / .slnx (modificabile)" />
+                                <Button x:Name="btnBrowseSolutionPath" Grid.Column="1" Content="..."
+                                        MinWidth="28" Margin="6,0,0,0" VerticalAlignment="Center"
+                                        Click="btnBrowseSolutionPath_Click"
+                                        ToolTip="Seleziona un altro file soluzione (.sln / .slnx)" />
+                                <TextBlock x:Name="lblPublishProjectCaption" Grid.Column="2" Text="Progetto"
+                                           Style="{DynamicResource Theme.Muted}"
+                                           VerticalAlignment="Center" Margin="10,0,6,0" />
+                                <ComboBox x:Name="cmbPublishProject" Grid.Column="3" VerticalAlignment="Center"
+                                          SelectionChanged="cmbPublishProject_SelectionChanged"
+                                          ToolTip="Progetto da pubblicare (.csproj / .vbproj della solution o scelto da Explorer)" />
+                                <Button x:Name="btnBrowsePublishProject" Grid.Column="4" Content="..."
+                                        MinWidth="28" Margin="6,0,0,0" VerticalAlignment="Center"
+                                        Click="btnBrowsePublishProject_Click"
+                                        ToolTip="Seleziona un file progetto (.csproj / .vbproj) da Esplora file" />
+                                <TextBlock x:Name="lblPublishProfileCaption" Grid.Column="5" Text="Profilo"
+                                           Style="{DynamicResource Theme.Muted}"
+                                           VerticalAlignment="Center" Margin="10,0,6,0" />
+                                <ComboBox x:Name="cmbPublishProfile" Grid.Column="6" VerticalAlignment="Center"
+                                          SelectionChanged="cmbPublishProfile_SelectionChanged"
+                                          ToolTip="Profilo di pubblicazione Visual Studio (.pubxml)" />
+                            </Grid>
+                            <Button x:Name="btnPublishProject" Style="{DynamicResource Theme.AccentButton}"
+                                    Grid.Row="2" Grid.Column="3" Content="Pubblica" MinWidth="132"
+                                    Margin="0,8,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                                    Click="btnPublishProject_Click"
+                                    ToolTip="Pubblica il progetto della soluzione con il profilo Visual Studio, nella cartella del .pubxml." />
+
+                            <!-- Riga 3: pubblicato + stato | Distribuisci -->
+                            <TextBlock Grid.Row="3" Grid.Column="0" Style="{DynamicResource Theme.Muted}"
+                                       Margin="0,8,10,0" VerticalAlignment="Center">
+                                <Hyperlink x:Name="lnkPublishPath" Click="lnkPublishPath_Click"
+                                           ToolTip="Apri la cartella di pubblicazione in Esplora file">Pubblicato</Hyperlink>
+                            </TextBlock>
+                            <Grid Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,8,0" VerticalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" MinWidth="140" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" MinWidth="160" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="txtPublishPath" Grid.Column="0" VerticalAlignment="Center" />
+                                <Button x:Name="btnOpenPublishPath" Grid.Column="1" Content="..."
+                                        MinWidth="28" Margin="6,0,0,0" VerticalAlignment="Center"
+                                        Click="btnOpenPublishPath_Click"
+                                        ToolTip="Seleziona o apri la cartella di pubblicazione" />
+                                <Border x:Name="pnlPublishOutdatedBadge" Grid.Column="2"
+                                        Height="28" MinHeight="28" Padding="8,0" CornerRadius="4"
+                                        HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                                        Margin="10,0,0,0" Visibility="Collapsed">
+                                    <TextBlock x:Name="lblPublishOutdatedBadge" FontSize="11" FontWeight="SemiBold"
+                                               TextWrapping="NoWrap" TextAlignment="Center"
+                                               HorizontalAlignment="Stretch" VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                            <Button x:Name="btnRunWorkflow" Style="{DynamicResource Theme.DangerButton}"
+                                    Grid.Row="3" Grid.Column="3" Content="Distribuisci" MinWidth="132"
+                                    Margin="0,8,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                                    Click="btnRunWorkflow_Click"
+                                    ToolTip="Invia la cartella Pubblicato alle destinazioni abilitate (tab visibili + flag): Completo, Compresso, Copia Locale; su GitHub esegue Sorgenti e/o Release se spuntati. Non esegue Pubblica." />
+                        </Grid>
+                    </Border>
+
+                    <Grid x:Name="splitMain" Grid.Row="1" Margin="0">
+                        <!-- Rimosse le colonne multiple e lo splitter, ora è una singola colonna -->
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Style="{DynamicResource Theme.Card}" BorderThickness="1" CornerRadius="{DynamicResource Theme.CornerRadius}" Padding="4">
+                            <Grid>
+                            <TabControl x:Name="tabs"
+                    SelectionChanged="tabs_SelectionChanged">
+
+                                <TabItem x:Name="tabCopia" Header="Copia Locale">
+                                    <Grid Margin="8">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <DataGrid x:Name="gridCopyTargets"
+                                                  AutoGenerateColumns="False"
+                                                  CanUserAddRows="False"
+                                                  CanUserDeleteRows="False"
+                                                  SelectionMode="Single"
+                                                  HeadersVisibility="Column">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="Percorso" Width="*"
+                                                                    Binding="{Binding Path, UpdateSourceTrigger=PropertyChanged}" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,0">
+                                            <Button x:Name="btnCopyAdd" Content="Aggiungi" MinWidth="110" Margin="0,0,8,0"
+                                                    Click="btnCopyAdd_Click" ToolTip="Aggiunge una cartella di destinazione" />
+                                            <Button x:Name="btnCopyRemove" Content="Rimuovi" MinWidth="110" Margin="0,0,8,0"
+                                                    Click="btnCopyRemove_Click" ToolTip="Rimuove la riga selezionata" />
+                                            <Button x:Name="btnCopyBrowse" Content="..." MinWidth="28" Margin="0,0,8,0"
+                                                    Click="btnCopyBrowse_Click" ToolTip="Scegli la cartella della riga selezionata" />
+                                            <Button x:Name="btnDistributeCopy" Style="{DynamicResource Theme.AccentButton}"
+                                                    Content="Distribuisci Copia" MinWidth="180"
+                                                    Click="btnDistributeCopy_Click"
+                                                    ToolTip="Copia Pubblicato in tutte le cartelle della griglia. Non pubblica." />
+                                        </StackPanel>
+                                    </Grid>
+                                </TabItem>
+
+                                <!-- Tab 1: Completo (ex tabs) -->
+                                <TabItem x:Name="tabFtp" Header="Completo">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <Grid Margin="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <DockPanel Grid.Row="0" Grid.ColumnSpan="3" LastChildFill="False" Margin="0,0,0,8">
+                                                <TextBlock x:Name="lblFtpDirection" DockPanel.Dock="Right" Text="Upload client → server"
+                             Style="{DynamicResource Theme.Muted}" Margin="0" />
+                                            </DockPanel>
+                                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Connessione" Style="{DynamicResource Theme.Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <ComboBox x:Name="cmbFtpConnection" Grid.Column="0" VerticalAlignment="Center" />
+                                                <Button x:Name="btnFtpRefreshConnection" Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                            </Grid>
+                                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Percorso remoto" Style="{DynamicResource Theme.Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <ComboBox x:Name="cmbFtpRemote" Grid.Column="0" IsEditable="True" Margin="0" />
+                                                <Button x:Name="btnBrowseFtpRemote" Grid.Column="1" Margin="8,0,0,0" />
+                                                <Button x:Name="btnFtpOpenInExplorer" Grid.Column="2" Margin="8,0,0,0"
+                          Click="btnFtpOpenInExplorer_Click"
+                          ToolTip="Apri Esplora FTP in questa cartella remota" />
+                                            </Grid>
+                                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Escludi file&#x0a;(uno per riga)" Style="{DynamicResource Theme.Muted}"
+                           VerticalAlignment="Top" Margin="0,0,8,0" />
+                                            <StackPanel Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2">
+                                                <TextBox x:Name="txtFtpExclude" MinHeight="120" MaxHeight="180" Height="140"
+                           AcceptsReturn="True" TextWrapping="NoWrap"
+                           VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
+                           ToolTip="{StaticResource ExcludeLegendText}" />
+                                                <Grid Margin="0,8,0,0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Button x:Name="btnFtpTransfer" Style="{DynamicResource Theme.AccentButton}" Grid.Column="0" Content="Distribuisci Completo" MinWidth="220"
+                          HorizontalAlignment="Left" Click="btnFtpFull_Click" />
+                                                    <Button x:Name="btnFtpOrphans" Grid.Column="2" Content="Verifica Oggetti Orfani" Width="220"
+                          HorizontalAlignment="Right" Click="btnFtpOrphans_Click"
+                          ToolTip="Cerca sul server i file assenti dal pacchetto Completo e consente di eliminarli." />
+                                                </Grid>
+                                                <TextBlock Style="{DynamicResource Theme.Muted}" Text="{StaticResource ExcludeLegendText}" Margin="0,8,0,8" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </ScrollViewer>
+                                </TabItem>
+
+                                <!-- Tab 2: Compresso (ex tabs) -->
+                                <TabItem x:Name="tabFtpZip" Header="Compresso">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <Grid Margin="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <DockPanel Grid.Row="0" Grid.ColumnSpan="3" LastChildFill="False" Margin="0,0,0,8">
+                                                <TextBlock x:Name="lblFtpZipDirection" DockPanel.Dock="Right" Text="Upload client → server"
+                             Style="{DynamicResource Theme.Muted}" Margin="0" />
+                                            </DockPanel>
+                                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Connessione" Style="{DynamicResource Theme.Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <ComboBox x:Name="cmbFtpZipConnection" Grid.Column="0" VerticalAlignment="Center" />
+                                                <Button x:Name="btnFtpZipRefreshConnection" Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                            </Grid>
+                                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Percorso remoto" Style="{DynamicResource Theme.Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <ComboBox x:Name="cmbFtpZipRemote" Grid.Column="0" IsEditable="True" Margin="0" />
+                                                <Button x:Name="btnBrowseFtpZipRemote" Grid.Column="1" Margin="8,0,0,0" />
+                                                <Button x:Name="btnFtpZipOpenInExplorer" Grid.Column="2" Margin="8,0,0,0"
+                          Click="btnFtpZipOpenInExplorer_Click"
+                          ToolTip="Apri Esplora FTP in questa cartella remota" />
+                                            </Grid>
+                                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Nome zip" Style="{DynamicResource Theme.Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <TextBox x:Name="txtZipFileName" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Text="{}{name}.zip"
+                         Margin="0,0,0,8" />
+                                            <TextBlock Grid.Row="4" Grid.Column="0" Text="Escludi file&#x0a;(uno per riga)" Style="{DynamicResource Theme.Muted}"
+                           VerticalAlignment="Top" Margin="0,0,8,0" />
+                                            <StackPanel Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2">
+                                                <TextBox x:Name="txtFtpZipExclude" MinHeight="120" MaxHeight="180" Height="140"
+                           AcceptsReturn="True" TextWrapping="NoWrap"
+                           VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
+                           ToolTip="{StaticResource ExcludeLegendText}" />
+                                                <Grid Margin="0,8,0,0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Button x:Name="btnFtpZipTransfer" Style="{DynamicResource Theme.AccentButton}" Grid.Column="0" Content="Distribuisci Compresso" MinWidth="230"
+                          HorizontalAlignment="Left" Click="btnFtpZip_Click" />
+                                                    <Button x:Name="btnFtpZipOrphans" Grid.Column="2" Content="Verifica Oggetti Orfani" Width="220"
+                          HorizontalAlignment="Right" Click="btnFtpZipOrphans_Click"
+                          ToolTip="Cerca sul server file diversi da {CODICE}.zip + manifest.json e consente di eliminarli." />
+                                                </Grid>
+                                                <TextBlock Style="{DynamicResource Theme.Muted}" Text="{StaticResource ExcludeLegendText}" Margin="0,8,0,8" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </ScrollViewer>
+                                </TabItem>
+
+                                <!-- Tab 3: Git (ex tabs) -->
+                                <TabItem x:Name="tabGit" Header="GitHub">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <Grid Margin="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <StackPanel Grid.Row="0" Grid.ColumnSpan="3" Margin="0,0,0,8">
+                                                <DockPanel LastChildFill="False">
+                                                    <TextBlock x:Name="lblGitDirection" DockPanel.Dock="Right"
+                               Text="Comandi git.exe sul repository (init → push)"
+                               Style="{DynamicResource Theme.Muted}" Margin="0" />
+                                                </DockPanel>
+                                                <TextBlock Style="{DynamicResource Theme.Muted}" Margin="0,8,0,0"
+                             Text="Git non usa gli exclude FTP: opera sul repository (commit/tag/push), senza filtrare la cartella publish." />
+                                            </StackPanel>
+                                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Connessione" Style="{DynamicResource Theme.Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2">
+                                              <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                              </Grid.ColumnDefinitions>
+                                              <ComboBox x:Name="cmbGitConnection" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0"
+                                                        ToolTip="Credenziali PAT salvate in Connessioni → Git. «(nessuna)» = usa il PAT legacy delle preferenze." />
+                                              <Button x:Name="btnGitAuthenticate" Grid.Column="1" Content="Autentica…" MinWidth="100"
+                                                      Click="btnGitAuthenticate_Click"
+                                                      ToolTip="Apre Connessioni → Git per inserire/verificare il Personal Access Token su questa postazione." />
+                                            </Grid>
+                                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Repo GitHub" Style="{DynamicResource Theme.Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <ComboBox x:Name="cmbGitHubRemote" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" VerticalAlignment="Center"
+                                                      DisplayMemberPath="Label"
+                                                      ToolTip="Repository GitHub dell'account (PAT Connessione). Seleziona per impostare URL remoto." />
+                                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Repository" Style="{DynamicResource Theme.Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <TextBox x:Name="txtGitRepo" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2"
+                                                     IsReadOnly="True"
+                                                     ToolTip="Cartella della Path soluzione (.sln / .slnx). Si aggiorna automaticamente." />
+                                            <TextBlock Grid.Row="4" Grid.Column="0" Text="URL remoto" Style="{DynamicResource Theme.Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <TextBox x:Name="txtGitRemoteUrl" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" />
+                                            <TextBlock Grid.Row="5" Grid.Column="0" Text="Remote" Style="{DynamicResource Theme.Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <TextBox x:Name="txtGitRemote" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" />
+                                            <TextBlock Grid.Row="6" Grid.Column="0" Text="Branch" Style="{DynamicResource Theme.Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <TextBox x:Name="txtGitBranch" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" />
+                                            <WrapPanel Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,8">
+                                                <CheckBox x:Name="chkGitSources" Content="Sorgenti" IsChecked="True" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                          ToolTip="Se spuntato: svuota e ripubblica i sorgenti sul branch (force push, niente file orfani). Persistente nel profilo." />
+                                                <CheckBox x:Name="chkGitRelease" Content="Release" IsChecked="True" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                          ToolTip="Se spuntato: GitHub Release con i file Pubblicato (non compressi). Ogni pubblicazione elimina le Release precedenti. Persistente nel profilo." />
+                                                <CheckBox x:Name="chkGitCommit" Content="Auto commit" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                                <CheckBox x:Name="chkGitPush" Content="Auto push" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                                <CheckBox x:Name="chkGitTag" Content="Tag version" VerticalAlignment="Center" />
+                                            </WrapPanel>
+                                            <TextBlock Grid.Row="8" Grid.Column="0" Text="Messaggio" Style="{DynamicResource Theme.Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <TextBox x:Name="txtGitCommitMsg" Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="2" />
+                                            <TextBlock Grid.Row="9" Grid.Column="0" Text="Prefisso tag" Style="{DynamicResource Theme.Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <TextBox x:Name="txtGitTagPrefix" Grid.Row="9" Grid.Column="1" Width="120" HorizontalAlignment="Left"
+                         />
+                                            <WrapPanel Grid.Row="10" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0">
+                                                <Button x:Name="btnGitInit" Content="Init" Width="90" Margin="0,0,8,8"
+                          Click="btnGitInit_Click" ToolTip="git init (+ remote se URL impostato)" />
+                                                <Button x:Name="btnGitRemove" Content="Rimuovi Git"  Margin="0,0,8,8"
+                          Click="btnGitRemove_Click" ToolTip="Elimina la cartella .git (i file del progetto restano)" />
+
+                                                <Button x:Name="btnGitRemote" Content="Configura remote"  Margin="0,0,8,8"
+                          Click="btnGitRemote_Click" ToolTip="git remote add / set-url" />
+
+                                                <Button x:Name="btnGitUpdate" Content="Aggiorna"  Margin="0,0,8,8"
+                                                        Click="btnGitUpdate_Click" ToolTip="git fetch + pull --ff-only" />
+
+                                                <Button x:Name="btnGitStatus" Content="Stato" Width="90" Margin="0,0,8,8"
+                                                        Click="btnGitStatus_Click" ToolTip="git status / remote -v" />
+                                            </WrapPanel>
+
+                                            <Grid Grid.Row="11" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                                    <Button x:Name="btnGitDistribute" Style="{DynamicResource Theme.AccentButton}"
+                                                            Content="Distribuisci…" MinWidth="180" Margin="0,0,8,0"
+                                                            Click="btnGitDistribute_Click"
+                                                            ToolTip="Esegue le voci spuntate sopra: Sorgenti (commit/push) e/o Release (file Pubblicato non compressi). Se entrambe sono spuntate le fa in sequenza." />
+                                                    <Button x:Name="btnGitRepos" Content="Repository GitHub" MinWidth="160"
+                                                            Click="btnGitRepos_Click"
+                                                            ToolTip="Crea, rinomina, elimina repository GitHub e applica l'URL remoto alla scheda" />
+                                                </StackPanel>
+                                                <Button x:Name="btnGitOrphans" Grid.Column="2" Content="Verifica Oggetti Orfani" Width="220"
+                                                        HorizontalAlignment="Right" Click="btnGitOrphans_Click"
+                                                        ToolTip="Elenca eventuali Release residue. In Distribuisci Release il canale viene già svuotato e ripubblicato ogni volta." />
+                                            </Grid>
+                                            <TextBlock Grid.Row="12" Grid.Column="0" Text="Stato" Style="{DynamicResource Theme.Muted}"
+                                                        Margin="0,8,8,0" VerticalAlignment="Center" />
+                                            <TextBlock x:Name="lblGitStatus" Grid.Row="12" Grid.Column="1" Grid.ColumnSpan="2"
+                                                       Text="—" VerticalAlignment="Center" Margin="0,8,0,0"
+                                                       Style="{DynamicResource Theme.Muted}" />
+
+                                            <StackPanel Grid.Row="13" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0"
+                                                        HorizontalAlignment="Left">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+                                                    <TextBlock VerticalAlignment="Center" Margin="0,0,8,0">
+                                                        <Hyperlink x:Name="lnkReadmeEn" Click="lnkReadmeEn_Click"
+                                                                   ToolTipService.ShowOnDisabled="True">✗ README.md</Hyperlink>
+                                                    </TextBlock>
+                                                    <TextBlock VerticalAlignment="Center" Margin="0,0,8,0">
+                                                        <Hyperlink x:Name="lnkReadmeIt" Click="lnkReadmeIt_Click"
+                                                                   ToolTipService.ShowOnDisabled="True">✗ README.it.md</Hyperlink>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                                <Button x:Name="btnManageReadme" Style="{DynamicResource Theme.AccentButton}"
+                                                        Content="Gestisci README" HorizontalAlignment="Left" MinWidth="160"
+                                                        Click="btnManageReadme_Click"
+                                                        ToolTip="Apre la finestra per modificare README.md (EN) e README.it.md (IT) e generarli con l'AI." />
+                                            </StackPanel>
+                                        </Grid>
+
+                                    </ScrollViewer>
+                                </TabItem>
+
+                                <!-- Tab 5: Log operazioni -->
+                                <TabItem x:Name="tabLog" Header="Log operazioni">
+                                    <Grid Margin="8">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>
+                                        <DockPanel x:Name="pnlLogHeader" Grid.Row="0" LastChildFill="False" Margin="0,0,0,8">
+                                            <TextBlock x:Name="lblLogCaption" DockPanel.Dock="Left" Text="Log operazioni"
+                           Style="{DynamicResource Theme.Muted}" Margin="0" />
+                                            <Button x:Name="btnClearLog" DockPanel.Dock="Right" Content="Pulisci log" Width="110"
+                        Click="btnClearLog_Click" />
+                                            <Button x:Name="btnClearSnapshot" DockPanel.Dock="Right" Content="Pulisci snapshot" Width="150"
+                        Margin="0,0,8,0" Click="btnClearSnapshot_Click" />
+                                        </DockPanel>
+                                        <RichTextBox x:Name="txtLog" Grid.Row="1"
+                           FontFamily="Consolas" FontSize="12"
+                           VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+                                    </Grid>
+                                </TabItem>
+
+                            </TabControl>
+                            <Border x:Name="pnlProfileSaveBadge" Padding="8,2" CornerRadius="4"
+                                    HorizontalAlignment="Right" VerticalAlignment="Top"
+                                    Margin="0,6,8,0" Visibility="Collapsed">
+                                <TextBlock x:Name="lblProfileSaveBadge" Foreground="{DynamicResource Theme.AccentForeground}" Text="MODIFICATO" />
+                            </Border>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                </Grid>
+            </Border>
+        </Border>
+
+        <ui:OperationStatusBar x:Name="operationStatus" Grid.Row="1" />
+        <Border x:Name="statusStrip" Grid.Row="2" Style="{DynamicResource Theme.Shell}" Padding="4,2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="lblStatusIdle" Grid.Column="0" Text="Pronto"
+                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                   Foreground="{DynamicResource Theme.Shell.Foreground}" FontSize="12" TextAlignment="Left"/>
+            </Grid>
+        </Border>
+
+    </Grid>
+</theme:ThemedWindow>

@@ -1,0 +1,3 @@
+{
+  "command": "D:\\Sviluppo\\CSharp\\SoftStore\\SoftStorePublica\\bin\\Debug\\net8.0-windows\\SoftStorePublica.exe --profile={id} --name={name} --path={path} --db={db}"
+}

@@ -1,0 +1,27 @@
+<UserControl x:Class="NetPublisher.UI.OperationStatusBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Visibility="Collapsed">
+    <Border Style="{DynamicResource Theme.ContentPanel}" Padding="12,7">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="280" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="PhaseText" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+                       Margin="0,0,12,0" VerticalAlignment="Center"
+                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+            <TextBlock Grid.Column="1" Text="Min 0%" VerticalAlignment="Center" />
+            <TextBlock x:Name="PercentText" Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Center"
+                       MinWidth="90" FontWeight="SemiBold" />
+            <TextBlock Grid.Column="3" Text="Max 100%" Margin="8,0,0,0" VerticalAlignment="Center" />
+            <TextBlock x:Name="ElapsedText" Grid.Column="4" Margin="12,0,12,0" VerticalAlignment="Center" />
+            <ProgressBar x:Name="OperationProgress" Grid.Column="5" Height="14" Minimum="0" Maximum="100"
+                         VerticalAlignment="Center" AutomationProperties.Name="Avanzamento operazione" />
+        </Grid>
+    </Border>
+</UserControl>

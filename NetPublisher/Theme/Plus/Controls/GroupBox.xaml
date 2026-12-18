@@ -1,0 +1,27 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- GroupBox - Plus -->
+  <Style TargetType="GroupBox">
+    <Setter Property="FontFamily" Value="{DynamicResource Theme.FontFamily}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Theme.FontSize}"/>
+    <Setter Property="Padding" Value="{DynamicResource Theme.PanelPadding}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Theme.Foreground}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Theme.Border}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="GroupBox">
+          <Grid SnapsToDevicePixels="True">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <ContentPresenter ContentSource="Header" RecognizesAccessKey="True"
+                              TextElement.Foreground="{DynamicResource Theme.Foreground}"/>
+            <Border Grid.Row="1" Background="{DynamicResource Theme.CardGradient}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource Theme.CornerRadius}"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter/>
+            </Border>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

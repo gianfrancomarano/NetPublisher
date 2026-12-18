@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>NetPublisher — Manuale</title>
+  <style>
+    /* Hex IE-safe; sidebar fissa + scroll solo su .main */
+    * { box-sizing:border-box; }
+    html,body { margin:0; height:100%; font-family:"Segoe UI",sans-serif; background:#E8EBF3; color:#1e293b; overflow:hidden; }
+    .shell { position:relative; height:100%; overflow:hidden; }
+    .sidebar { position:absolute; left:0; top:0; bottom:0; width:260px; overflow:auto; background:#1E2430; color:#F5F7FB; padding:1rem .8rem 2rem; border-right:3px solid #E8942A; z-index:2; }
+    .sidebar.collapsed { width:0; padding:0; border:0; overflow:hidden; }
+    .brand { font-weight:700; font-size:1.15rem; padding:.4rem .55rem .8rem; border-bottom:1px solid #333; margin-bottom:.7rem; }
+    .brand span { color:#E8942A; }
+    .sidebar a { display:block; color:#F5F7FB; text-decoration:none; padding:.4rem .6rem; border-radius:6px; font-size:.9rem; word-wrap:break-word; overflow-wrap:break-word; }
+    .sidebar a:hover { background:#2A3142; }
+    .main { position:absolute; left:260px; right:0; top:0; bottom:0; overflow:auto; padding:1.4rem 1.8rem 3rem; word-wrap:break-word; overflow-wrap:break-word; background:#E8EBF3; min-width:0; }
+    .sidebar.collapsed ~ .main { left:0; }
+    .bar { margin-bottom:1rem; }
+    button.toggle { border:1px solid #d5dbe6; background:#fff; border-radius:6px; padding:.35rem .7rem; cursor:pointer; }
+    h1 { font-size:1.5rem; margin:.2rem 0 .6rem; }
+    h2 { font-size:1.15rem; border-left:3px solid #E8942A; padding-left:.55rem; }
+    section { background:#fff; border:1px solid #d5dbe6; border-radius:10px; padding:1rem 1.15rem; margin-bottom:1rem; max-width:none; word-wrap:break-word; overflow-wrap:break-word; }
+    p,li { color:#5b6b7c; word-wrap:break-word; overflow-wrap:break-word; }
+    code { background:#f0f3f8; padding:1px 6px; border-radius:4px; word-wrap:break-word; overflow-wrap:break-word; }
+    table { width:100%; max-width:100%; table-layout:fixed; word-wrap:break-word; border-collapse:collapse; font-size:.92rem; }
+    th,td { border:1px solid #d5dbe6; padding:.4rem .5rem; text-align:left; }
+    .callout { background:#fff6ee; border:1px solid #f0c9a0; border-radius:8px; padding:.75rem .9rem; }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">Net<span>Publisher</span></div>
+    <a href="#soluzione">1. Soluzione e progetti</a>
+    <a href="#flusso">2. Flusso di pubblicazione</a>
+    <a href="#schede">3. Copia Locale, Completo, Compresso, Git</a>
+    <a href="#readme">4. README</a>
+    <a href="#preferenze">5. Preferenze e connessioni</a>
+    <a href="#licenza">6. Licenza</a>
+    <a href="#orfani">7. Pulizia orfani</a>
+    <a href="#problemi">8. Problemi frequenti</a>
+  </aside>
+  <main class="main">
+    <div class="bar">
+      <button class="toggle" type="button" id="toggle">☰ Menu</button>
+      <h1>Manuale soluzione NetPublisher</h1>
+    </div>
+    <section id="soluzione">
+      <h2>1. Soluzione e progetti</h2>
+      <p>Manuale di <strong>NetPublisher</strong> (<code>NetPublisher/NetPublisher.slnx</code>): solo pubblicazione, destinazioni, licenza NP e pulizia orfani. Non descrive le applicazioni pubblicate né le librerie condivise. Contratto librerie: <code>CommonLibrary/help/index.html</code>.</p>
+      <p>NetPublisher gestisce soluzioni <strong>C#</strong> (<code>.csproj</code>) e <strong>VB.NET</strong> (<code>.vbproj</code>). Dopo aver scelto la soluzione (<code>.sln</code> / <code>.slnx</code>), prova a individuare in automatico il <strong>progetto</strong> da pubblicare e il <strong>profilo</strong> Visual Studio (<code>.pubxml</code>). Se non li trova (o sceglie quelli sbagliati), usi le combo e i pulsanti in scheda:</p>
+      <ul>
+        <li><strong>Path</strong> e <strong>Progetto</strong> occupano lo stesso spazio orizzontale; a destra resta la combo <strong>Profilo</strong> e, accanto, <strong>Pubblica</strong>.</li>
+        <li><strong>Progetto</strong> — elenca i <code>.csproj</code> / <code>.vbproj</code> della soluzione; se la combo è vuota o sbagliata, usa il pulsante <code>...</code> per sceglierne uno da Esplora file.</li>
+        <li><strong>Profilo</strong> — dopo la scelta del progetto, elenca i <code>.pubxml</code> in <code>Properties\PublishProfiles</code> (C#) oppure <code>My Project\PublishProfiles</code> (VB.NET). Se non ce n’è nessuno, la combo resta vuota e la cartella usata è quella già impostata in <strong>Pubblicato</strong>.</li>
+        <li><strong>Apri cartella soluzione</strong> — apre in Esplora file la cartella che contiene il file <code>.sln</code> / <code>.slnx</code> selezionato.</li>
+      </ul>
+      <p>Progetto e profilo restano salvati nel profilo NetPublisher. Sono il progetto predefinito di pubblicazione della soluzione e il profilo Visual Studio usati da <strong>Pubblica</strong>.</p>
+      <p><strong>Pubblica</strong> sta a destra della combo <strong>Profilo</strong>, con la stessa larghezza di <strong>Distribuisci</strong> (sulla riga sotto). Pubblica il progetto della soluzione con il profilo Visual Studio, nella cartella scritta nel <code>.pubxml</code> (<code>PublishDir</code> o <code>PublishUrl</code>). <strong>Distribuisci</strong> non pubblica: invia solo i file già presenti in quella cartella alle destinazioni accese. Se la cartella è vuota e una destinazione la richiede, l’invio si ferma e chiede di usare <strong>Pubblica</strong>. Subito a sinistra di Distribuisci c’è il badge (AGGIORNATA, DA DISTRIBUIRE o NON CONFRONTABILE). I flag <strong>Copia Locale</strong>, <strong>Completo</strong>, <strong>Compresso</strong> e <strong>Git</strong> stanno sulla riga della soluzione, accanto ad <strong>Apri .sln</strong>: un flag spento nasconde il tab e lo esclude da Distribuisci. <strong>Salva Profilo</strong>, <strong>Salva come</strong> ed <strong>Elimina profilo</strong> stanno in alto a destra sulla stessa riga. Il badge MODIFICATO sta a destra nell’intestazione delle schede.</p>
+    </section>
+    <section id="flusso">
+      <h2>2. Flusso di pubblicazione</h2>
+      <p>Apri una soluzione <code>.sln</code>, imposta Git, FTP e, se serve, le cartelle di <strong>Copia Locale</strong>. <strong>Pubblica</strong> usa il tipo di progetto per scegliere il motore e importa il file <code>.pubxml</code> selezionato in Visual Studio per le impostazioni di pubblicazione. Salva nel profilo configurazione, piattaforma, framework, runtime e destinazione richiesti. Per configurazione e piattaforma si usano i valori di ultimo utilizzo solo quando nel profilo manca la proprietà corrispondente. Il percorso del profilo, la configurazione, la piattaforma e la destinazione compaiono nel log. Se il profilo selezionato non è disponibile, l'operazione si ferma. <strong>Distribuisci</strong> e i pulsanti dei tab inviano i file già presenti nella cartella. I sorgenti Git vengono letti dal repository. <strong>Salva Profilo</strong>, <strong>Salva come</strong> ed <strong>Elimina profilo</strong> riguardano la configurazione di NetPublisher. Il testo <strong>Pubblicato</strong> apre la cartella di pubblicazione in Esplora file.</p>
+      <p>Il progetto è quello della combo <strong>Progetto</strong> (rilevato in automatico, oppure quello scelto e salvato per la soluzione). La cartella è solo quella del profilo Visual Studio. Il profilo deve essere su cartella (Folder / FileSystem). <strong>Pubblica</strong> usa MSBuild di Visual Studio, come il comando Pubblica dell’IDE. Se Visual Studio non è installato, un progetto SDK usa <code>dotnet publish</code>. <code>node.exe</code> è quello di Visual Studio. Se non viene trovato, <strong>Pubblica</strong> si ferma e chiede di indicarlo in <strong>Preferenze → Programmi</strong>. I target del progetto, come nel caso di MGContextAI, girano quando si preme <strong>Pubblica</strong>.</p>
+      <p>Si può aprire una sola copia: un secondo avvio non ne crea un’altra e porta in primo piano NetPublisher già aperto. Se la finestra non è ancora visibile, compare il messaggio che l’applicazione è già in esecuzione.</p>
+      <p>All’avvio compare una finestra con barra di avanzamento che elenca i servizi in corso (database, preferenze, tema, licenza, verifica aggiornamenti). La verifica aggiornamenti è silenziosa (nessuna MessageBox): se sul server c’è un pacchetto più recente di quello già applicato — oppure se non risulta ancora uno stamp locale di aggiornamento — nella barra del titolo compare il pulsante rosso <strong>Aggiornamenti disponibili</strong>. Il click avvia subito CheckUpdate: NetPublisher si chiude, scarica il pacchetto e viene riaperto aggiornato.</p>
+      <p>Durante Pubblica, Distribuisci e le altre operazioni, la barra di stato sopra il footer occupa una riga. Mostra la fase in corso o il file in elaborazione, insieme a minimo, valore corrente, massimo e tempo trascorso. La barra di avanzamento è all’estremità destra e si aggiorna quando si completa una fase o arrivano nuovi dati di trasferimento. I messaggi di MSBuild compaiono nel Log operazioni. L’esito compare nel footer e nel log. Anche Esplora FTP mostra l’avanzamento in fondo alla propria finestra.</p>
+      <p>Per <strong>Pubblica</strong>, il <strong>Log operazioni</strong> mostra il profilo, la destinazione, l’output essenziale della pubblicazione, gli avvisi, gli errori e l’esito. I dettagli dei singoli target MSBuild sono omessi.</p>
+      <p>Nella barra del titolo: <strong>Aggiornamenti disponibili</strong> (se presenti) e il menu <strong>Menu</strong> (Licenza, Aiuto, Preferenze, Comandi, Connessioni).</p>
+    </section>
+    <section id="schede">
+      <h2>3. Copia Locale, Completo, Compresso, Git</h2>
+      <p>Quattro destinazioni (le mostri o nascondi dai flag sulla riga della soluzione, accanto ad Apri .sln; un tab nascosto è escluso da <strong>Distribuisci</strong>):</p>
+      <ul>
+        <li><strong>Completo</strong> — <strong>Distribuisci Completo</strong> invia i file della cartella Pubblicato (con Escludi; solo i modificati rispetto allo snapshot) sulla connessione della scheda. Non pubblica il progetto.</li>
+        <li><strong>Compresso</strong> — <strong>Distribuisci Compresso</strong> crea e trasferisce lo ZIP e <code>manifest.json</code> sul <strong>Percorso remoto</strong> impostato in scheda (es. <code>App_Data/Runtime</code>). Se il percorso è vuoto o solo <code>/</code>, NetPublisher usa il default SoftStore <code>App_Data/ProductPackages/{CODICE}</code>. Il nome ZIP deve coincidere col codice prodotto. Non pubblica il progetto.</li>
+        <li><strong>GitHub</strong> — combo <strong>Repo GitHub</strong> elenca i repository dell’account (PAT Connessione) e imposta l’URL remoto. <strong>Repository GitHub</strong> apre la finestra per creare, rinominare o eliminare repo. <strong>Distribuisci GitHub</strong> fa commit/push dei sorgenti e, se Pubblicato ha file, anche la Release portable. Prima del push, se mancano <code>README.md</code> / <code>README.it.md</code>, NetPublisher li genera (AI se configurata, altrimenti stub minimi). Restano <strong>Distribuisci sorgenti</strong> e <strong>Distribuisci Release</strong>. Non pubblicano il progetto.</li>
+        <li><strong>Copia Locale</strong> — griglia di cartelle o share. <strong>Aggiungi</strong>, <strong>Rimuovi</strong> e <strong>...</strong> gestiscono le righe. <strong>Distribuisci Copia</strong> copia i file di Pubblicato in ogni percorso compilato. Entra in <strong>Distribuisci</strong> se il flag del tab è acceso e c’è almeno una cartella. Non pubblica il progetto.</li>
+      </ul>
+      <p>Su Completo e Compresso, accanto al percorso remoto, il pulsante esplora apre la finestra <strong>Esplora FTP</strong> (centrata sullo schermo) già sulla connessione e sulla cartella di quel tab. La connessione, l’elenco e i comandi (upload, download, elimina) stanno in quella finestra. Il pulsante cartella continua a scegliere solo il percorso remoto.</p>
+      <p><strong>Distribuisci</strong> esegue in sequenza solo le parti accese: Completo, Compresso, sorgenti, Release, Copia Locale. Non pubblica il progetto: per aggiornare la cartella usa <strong>Pubblica</strong>. Dopo Completo e Compresso il log elenca fino a 12 percorsi orfani e non li cancella: per eliminarli usa <strong>Verifica Oggetti Orfani</strong>. «Pulisci snapshot» cancella solo lo storico locale dei file già inviati.</p>
+    </section>
+    <section id="readme">
+      <h2>4. README</h2>
+      <p>«Genera README» crea <code>README.md</code> e <code>README.it.md</code> nel repository della soluzione.</p>
+      <p>Serve una configurazione completa in <strong>Preferenze → Servizio AI</strong>: Provider, Base URL, Model ID, API key e, se vuoi, temperature / timeout / max tokens.</p>
+    </section>
+    <section id="preferenze">
+      <h2>5. Preferenze e connessioni</h2>
+      <p><strong>Preferenze</strong> — Servizio AI completo (provider/URL/modello/chiave e parametri); percorso di <code>git.exe</code> se non è nel PATH; percorso di <code>node.exe</code> in <strong>Programmi</strong> se non è quello di Visual Studio; tema interfaccia (<strong>Plus</strong> predefinito; anche <strong>Elegante</strong>, <strong>Dark</strong> e <strong>System</strong>); collegamento desktop facoltativo (non automatico all'avvio).</p>
+      <p><strong>Connessioni</strong> — FTP e Git (credenziali, host, cartelle remote) usati da <strong>Distribuisci</strong> e dai trasferimenti nei tab. Nel tab Git, <strong>Repository GitHub…</strong> apre la stessa finestra del tab Git della soluzione (crea / rinomina / elimina repo con il PAT).</p>
+      <p><strong>Comandi</strong> — script e percorsi Git usati dal tab Git.</p>
+      <p>Dati NetPublisher (profili, preferenze, connessioni e licenza) stanno in <code>NetPublisher.db</code> nella cartella del programma.</p>
+    </section>
+    <section id="licenza">
+      <h2>6. Licenza</h2>
+      <p>A sinistra del menu, nella barra del titolo, il pulsante mostra <strong>Attiva Licenza</strong> oppure <strong>Licenza Attivata</strong> in base allo stato.</p>
+      <p>È l’unico punto per vedere e gestire la licenza: apre il riepilogo SoftStore (condiviso con CodeMasterAI). Con una licenza valida puoi consultare prodotto, piano, scadenza e gli altri dati disponibili e copiare la chiave.</p>
+      <p>Nel riepilogo premi <strong>Attiva su questa postazione</strong> per aprire il dialogo SoftStore, incolla la chiave e premi <strong>Attiva</strong>. Se ti serve una chiave, premi <strong>Ottieni una licenza su SoftStore</strong>. Se SoftStore richiede di associare la postazione, inserisci email e codice OTP. Riapri NetPublisher dopo l’attivazione.</p>
+      <p>Per usare un file <code>.key</code>, premi <strong>Importa licenza</strong>. Il file deve essere valido per NetPublisher e compatibile con questa postazione. La licenza è salvata cifrata in <code>NetPublisher.db</code> e il riepilogo si aggiorna dopo l’importazione.</p>
+      <p>Questo manuale non descrive le applicazioni pubblicate da NetPublisher: ciascuna ha il proprio help.</p>
+    </section>
+    <section id="orfani">
+      <h2>7. Pulizia orfani</h2>
+      <p>In ogni tab (Completo, Compresso, Git) il pulsante <strong>Verifica Oggetti Orfani</strong> confronta il remoto con ciò che il pacchetto dovrebbe contenere. Gli orfani trovati sono tutti preselezionati; deseleziona quelli da tenere e poi elimina i selezionati (dopo la conferma). Dopo un invio Completo o Compresso il log segnala gli orfani trovati, senza cancellarli.</p>
+      <ol>
+        <li><strong>Cerca orfani</strong> — anche all’apertura della finestra.</li>
+        <li><strong>Seleziona a mano</strong> — checkbox, Seleziona tutti / Deseleziona.</li>
+        <li><strong>Elimina selezionati</strong> — elenco conseguenze, poi cancellazione e nuova verifica.</li>
+      </ol>
+      <table>
+        <tr><th>Tab</th><th>Criterio</th><th>Cosa non si tocca</th></tr>
+        <tr><td>Completo</td><td>File della cartella Publish dopo Escludi</td><td>Percorso <code>/</code>, voci in Escludi</td></tr>
+        <tr><td>Compresso</td><td>ZIP del prodotto e <code>manifest.json</code></td><td>Percorso <code>/</code>, voci in Escludi</td></tr>
+        <tr><td>Git</td><td>Si conserva la release più recente</td><td>Repository, branch e sorgenti</td></tr>
+      </table>
+      <p>Non è «Pulisci Hosting» (svuota tutto prima del trasferimento) né «Pulisci snapshot» (solo storico locale). Una cartella orfana selezionata viene eliminata con tutto il contenuto.</p>
+    </section>
+    <section id="problemi">
+      <h2>8. Problemi frequenti</h2>
+      <table>
+        <tr><th>Problema</th><th>Cosa fare</th></tr>
+        <tr><td>README non parte</td><td>Completa Preferenze → Servizio AI (Provider, URL, modello, chiave) e riprova.</td></tr>
+        <tr><td>Import licenza rifiutato</td><td>La licenza è di un’altra scheda madre. Attiva da questo PC oppure importa il file emesso per questa macchina.</td></tr>
+        <tr><td>ZIP rifiutato in compresso</td><td>Il nome file deve coincidere col codice prodotto impostato in NetPublisher.</td></tr>
+        <tr><td>Orfani: percorso rifiutato</td><td>Imposta un percorso remoto specifico, non la root <code>/</code>.</td></tr>
+      </table>
+    </section>
+  </main>
+</div>
+<script>
+(function () {
+  var sidebar = document.getElementById('sidebar');
+  var main = document.querySelector('.main');
+  var toggle = document.getElementById('toggle');
+  if (toggle && sidebar) toggle.onclick = function () { sidebar.classList.toggle('collapsed'); };
+  if (!sidebar || !main) return;
+  sidebar.onclick = function (ev) {
+    var t = ev.target || ev.srcElement;
+    while (t && t !== sidebar && !(t.tagName && t.tagName.toLowerCase() === 'a')) t = t.parentNode;
+    if (!t || !t.getAttribute) return;
+    var href = t.getAttribute('href') || '';
+    if (href.charAt(0) !== '#') return;
+    var el = document.getElementById(href.substring(1));
+    if (!el) return;
+    if (ev.preventDefault) ev.preventDefault(); else ev.returnValue = false;
+    var y = main.scrollTop + (el.getBoundingClientRect().top - main.getBoundingClientRect().top);
+    main.scrollTop = y < 0 ? 0 : y;
+  };
+})();
+</script>
+</body>
+</html>

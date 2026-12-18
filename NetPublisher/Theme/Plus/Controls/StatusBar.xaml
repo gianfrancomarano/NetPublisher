@@ -1,0 +1,27 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- StatusBar / StatusBarItem - Plus -->
+  <Style TargetType="StatusBar">
+    <Setter Property="FontFamily" Value="{DynamicResource Theme.FontFamily}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Theme.FontSize}"/>
+    <Setter Property="Padding" Value="{DynamicResource Theme.BarPadding}"/>
+    <Setter Property="Background" Value="{DynamicResource Theme.HeaderGradient}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Theme.Foreground}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="StatusBar">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Theme.Border}"
+                  BorderThickness="0,1,0,0" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ItemsPresenter/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="StatusBarItem">
+    <Setter Property="FontFamily" Value="{DynamicResource Theme.FontFamily}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Theme.FontSize}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Theme.ForegroundMuted}"/>
+  </Style>
+</ResourceDictionary>

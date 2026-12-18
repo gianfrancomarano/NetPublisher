@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Weavers xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="FodyWeavers.xsd">
+  <!-- SoftStore + AgentAiHelper affiancate all'exe (evita MissingMethod su rebuild parziali). -->
+  <Costura ExcludeAssemblies="Microsoft.Data.Sqlite|SQLitePCLRaw.core|SQLitePCLRaw.batteries_v2|SQLitePCLRaw.provider.e_sqlite3|SQLitePCLRaw.provider.dynamic_cdecl|SQLitePCLRaw.lib.e_sqlite3|SQLitePCLRaw.config.e_sqlite3|e_sqlite3|CheckUpdateHelper|CheckUpdate|SoftStoreAPI|SoftStoreHelper|SoftStoreWPFHelper|AgentAiHelper" />
+</Weavers>

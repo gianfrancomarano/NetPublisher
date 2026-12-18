@@ -1,0 +1,127 @@
+<UserControl
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:NetPublisher.UI"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" x:Class="NetPublisher.UI.FtpExplorerControl"
+             MinHeight="220" MinWidth="260">
+    <UserControl.Resources>
+        <local:ShellFileIconConverter x:Key="ShellFileIconConverter" />
+        <Style x:Key="FlatColumnHeader" TargetType="{x:Type DataGridColumnHeader}">
+            <Setter Property="Background" Value="{DynamicResource Theme.Surface}" />
+            <Setter Property="Foreground" Value="{DynamicResource Theme.ForegroundMuted}" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Padding" Value="8,6" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+        </Style>
+        <Style x:Key="FlatCell" TargetType="{x:Type DataGridCell}">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="8,4" />
+            <Setter Property="Foreground" Value="{DynamicResource Theme.Foreground}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type DataGridCell}">
+                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource Theme.Selection}" />
+                    <Setter Property="Foreground" Value="{DynamicResource Theme.Foreground}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="FlatRow" TargetType="{x:Type DataGridRow}">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="MinHeight" Value="30" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource Theme.Hover}" />
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource Theme.Selection}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" MinWidth="200" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Connessione" Style="{DynamicResource Theme.Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <ComboBox x:Name="cmbExplorerConnection" Grid.Column="1" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <Button x:Name="btnConnect" Grid.Column="2" Content="Connetti" Width="96"
+              Style="{DynamicResource Theme.AccentButton}"
+              VerticalAlignment="Center" Click="btnConnect_Click" />
+        </Grid>
+        <Grid Grid.Row="1" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="btnUp" Content="Indietro" Margin="0,0,8,0" Click="btnUp_Click" />
+                <Button x:Name="btnRefresh" Content="Aggiorna" Margin="0,0,8,0" Click="btnRefresh_Click" />
+                <Button x:Name="btnUpload" Content="Upload" Margin="0,0,8,0" Click="btnUpload_Click" />
+                <Button x:Name="btnDownload" Content="Download" Margin="0,0,8,0" Click="btnDownload_Click" />
+                <Button x:Name="btnNewFolder" Content="Nuova cartella" Margin="0,0,8,0" Click="btnNewFolder_Click" />
+                <Button x:Name="btnRename" Content="Rinomina" Margin="0,0,8,0" Click="btnRename_Click" />
+                <Button x:Name="btnDelete" Content="Elimina" Margin="0,0,8,0" Click="btnDelete_Click" />
+                <Button x:Name="btnCopy" Content="Copia" Margin="0,0,8,0" Click="btnCopy_Click" />
+                <Button x:Name="btnCut" Content="Taglia" Margin="0,0,8,0" Click="btnCut_Click" />
+                <Button x:Name="btnPaste" Content="Incolla" Margin="0,0,8,0" Click="btnPaste_Click" />
+                <Button x:Name="btnPerms" Content="Permessi" Margin="0,0,0,0" Click="btnPerms_Click" />
+            </StackPanel>
+        </Grid>
+        <WrapPanel x:Name="pnlPathBreadcrumb" Grid.Row="2" Margin="0,0,0,8" VerticalAlignment="Center" />
+        <DataGrid x:Name="gridItems" Grid.Row="3"
+              AutoGenerateColumns="False" CanUserAddRows="False"
+              IsReadOnly="True" SelectionMode="Extended"
+              MouseDoubleClick="gridItems_MouseDoubleClick"
+              BorderThickness="0"
+              GridLinesVisibility="None"
+              HeadersVisibility="Column"
+              RowHeaderWidth="0"
+              Background="{DynamicResource Theme.Surface}"
+              RowBackground="{DynamicResource Theme.Surface}"
+              AlternatingRowBackground="{DynamicResource Theme.Background}"
+              ColumnHeaderStyle="{StaticResource FlatColumnHeader}"
+              CellStyle="{StaticResource FlatCell}"
+              RowStyle="{StaticResource FlatRow}"
+             
+              SelectionUnit="FullRow"
+              HorizontalScrollBarVisibility="Auto"
+              VerticalScrollBarVisibility="Auto">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Nome" Width="*" SortMemberPath="Name">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Image Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center"
+                       Source="{Binding Converter={StaticResource ShellFileIconConverter}}" />
+                                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Tipo" Binding="{Binding TypeLabel}" Width="90" />
+                <DataGridTextColumn Header="Dimensione" Binding="{Binding SizeLabel}" Width="110" />
+                <DataGridTextColumn Header="Data" Binding="{Binding Modified, StringFormat=dd/MM/yyyy HH:mm}" Width="140" />
+                <DataGridTextColumn Header="Permessi" Binding="{Binding Permissions}" Width="100" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <TextBlock x:Name="lblStatus" Grid.Row="4" Style="{DynamicResource Theme.Muted}" Margin="0,8,0,0"
+               Text="Seleziona una connessione e premi Connetti." TextWrapping="Wrap" />
+    </Grid>
+</UserControl>

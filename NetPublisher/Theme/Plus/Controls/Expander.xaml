@@ -1,0 +1,73 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Expander - Plus -->
+  <Style x:Key="Theme.Expander.Header" TargetType="ToggleButton">
+    <Setter Property="FontFamily" Value="{DynamicResource Theme.FontFamily}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Theme.FontSize}"/>
+    <Setter Property="Padding" Value="{DynamicResource Theme.ItemPadding}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Theme.Foreground}"/>
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleButton">
+          <Border x:Name="Bd" Background="Transparent" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Path x:Name="Arrow" Data="M0,0 L4,4 L8,0" Stroke="{DynamicResource Theme.ForegroundMuted}" StrokeThickness="1.6"
+                    HorizontalAlignment="Left" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5"
+                    StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round">
+                <Path.RenderTransform><RotateTransform Angle="-90"/></Path.RenderTransform>
+              </Path>
+              <ContentPresenter Grid.Column="1" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Theme.HoverGradient}"/>
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Arrow" Property="RenderTransform">
+                <Setter.Value><RotateTransform Angle="0"/></Setter.Value>
+              </Setter>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="Expander">
+    <Setter Property="FontFamily" Value="{DynamicResource Theme.FontFamily}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Theme.FontSize}"/>
+    <Setter Property="Padding" Value="{DynamicResource Theme.PanelPadding}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Theme.Foreground}"/>
+    <Setter Property="Background" Value="{DynamicResource Theme.CardGradient}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Theme.Border}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Expander">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource Theme.CornerRadius}">
+            <DockPanel>
+              <ToggleButton DockPanel.Dock="Top" Style="{DynamicResource Theme.Expander.Header}"
+                            Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
+                            Foreground="{TemplateBinding Foreground}"
+                            IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+              <ContentPresenter x:Name="ExpandSite" DockPanel.Dock="Bottom" Visibility="Collapsed"
+                                Margin="{TemplateBinding Padding}" Focusable="False"/>
+            </DockPanel>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsExpanded" Value="True">
+              <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.5"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

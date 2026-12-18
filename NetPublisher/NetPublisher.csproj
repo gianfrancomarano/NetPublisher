@@ -1,0 +1,140 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>NetPublisher</RootNamespace>
+    <AssemblyName>NetPublisher</AssemblyName>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Deterministic>true</Deterministic>
+    <LangVersion>12</LangVersion>
+    <Nullable>disable</Nullable>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Costura.Fody" Version="5.7.0" PrivateAssets="all" />
+    <PackageReference Include="FluentFTP" Version="52.1.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.8" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.11" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
+    <PackageReference Include="System.Resources.Extensions" Version="8.0.0" />
+    <ProjectReference Include="..\..\CommonLibrary\Net48\AgentAiHelper\AgentAiHelper.csproj" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\app.ico" />
+    <EmbeddedResource Include="appsettings.json" />
+    <Content Include="Resources\Help\manuale.html">
+      <Link>Help\manuale.html</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <!-- Esempio: in Debug viene copiato come LocalStore.json se assente (opzione interna SSP). -->
+    <None Include="..\LocalStore.json.example" Link="LocalStore.json.example">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <Target Name="EnsureLocalStoreJsonForDebug" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug'">
+    <PropertyGroup>
+      <_LsOut>$(TargetDir)LocalStore.json</_LsOut>
+      <_LsExample>$(TargetDir)LocalStore.json.example</_LsExample>
+    </PropertyGroup>
+    <Copy SourceFiles="$(_LsExample)" DestinationFiles="$(_LsOut)"
+          Condition="Exists('$(_LsExample)') and !Exists('$(_LsOut)')" />
+  </Target>
+  <PropertyGroup Condition="'$(DesignTimeBuild)' == 'true'">
+    <DisableFody>true</DisableFody>
+  </PropertyGroup>
+  <!-- Doppio canale: Costura legge anche questa property. -->
+  <PropertyGroup>
+    <CosturaExcludeAssemblies>
+Microsoft.Data.Sqlite
+SQLitePCLRaw.core
+SQLitePCLRaw.batteries_v2
+SQLitePCLRaw.provider.e_sqlite3
+SQLitePCLRaw.provider.dynamic_cdecl
+SQLitePCLRaw.lib.e_sqlite3
+SQLitePCLRaw.config.e_sqlite3
+e_sqlite3
+CheckUpdateHelper
+CheckUpdate
+SoftStoreAPI
+SoftStoreHelper
+SoftStoreWPFHelper
+AgentAiHelper
+    </CosturaExcludeAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\CommonLibrary\Net48\CustomWPFControls\CustomWPFControls.csproj" />
+    <ProjectReference Include="..\..\CommonLibrary\Net48\CustomHelpGenerate\CustomHelpGenerate.csproj" />
+    <ProjectReference Include="..\..\CommonLibrary\Net48\SoftStoreHelper\SoftStoreHelper.csproj" />
+    <ProjectReference Include="..\..\CommonLibrary\Net48\SoftStoreWPFHelper\SoftStoreWPFHelper.csproj" />
+  </ItemGroup>
+  <Import Project="..\..\CheckUpdate\build\CheckUpdate.Host.targets" />
+  <!-- e_sqlite3 + provider accanto all'exe (Costura non deve incorporarli). -->
+  <Target Name="CopySqliteNativeBesideExe" AfterTargets="Build">
+    <PropertyGroup>
+      <_SqlitePkg>$([System.IO.Path]::Combine('$(NuGetPackageRoot)', 'sqlitepclraw.lib.e_sqlite3\2.1.11\runtimes\win-x64\native\e_sqlite3.dll'))</_SqlitePkg>
+      <_SqliteProvider>$([System.IO.Path]::Combine('$(NuGetPackageRoot)', 'sqlitepclraw.provider.dynamic_cdecl\2.1.11\lib\netstandard2.0\SQLitePCLRaw.provider.dynamic_cdecl.dll'))</_SqliteProvider>
+      <_SqliteProviderE>$([System.IO.Path]::Combine('$(NuGetPackageRoot)', 'sqlitepclraw.provider.e_sqlite3\2.1.11\lib\netstandard2.0\SQLitePCLRaw.provider.e_sqlite3.dll'))</_SqliteProviderE>
+    </PropertyGroup>
+    <Copy SourceFiles="$(_SqlitePkg)" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true"
+          Condition="Exists('$(_SqlitePkg)')" />
+    <Copy SourceFiles="$(_SqliteProvider)" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true"
+          Condition="Exists('$(_SqliteProvider)')" />
+    <Copy SourceFiles="$(_SqliteProviderE)" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true"
+          Condition="Exists('$(_SqliteProviderE)')" />
+    <Warning Text="e_sqlite3.dll non trovato in $(_SqlitePkg). SQLite potrebbe non avviarsi."
+             Condition="!Exists('$(_SqlitePkg)')" />
+  </Target>
+  <!-- SoftStoreHelper.dll accanto all'exe/publish (UI licenza; non Costura). -->
+  <Target Name="CopySoftStoreHelperBesideExe" AfterTargets="Build">
+    <PropertyGroup>
+      <_SshDll>$(TargetDir)SoftStoreHelper.dll</_SshDll>
+      <_SshDll Condition="!Exists('$(_SshDll)')">$(MSBuildProjectDirectory)\..\..\CommonLibrary\Net48\Bin\$(Configuration)\net48\SoftStoreHelper.dll</_SshDll>
+    </PropertyGroup>
+    <Copy SourceFiles="$(_SshDll)" DestinationFiles="$(TargetDir)SoftStoreHelper.dll" SkipUnchangedFiles="false"
+          Condition="Exists('$(_SshDll)')" />
+  </Target>
+  <!-- AgentAiHelper.dll accanto all'exe (non Costura: evita MissingMethod su DLL incorporata stale). -->
+  <Target Name="CopyAgentAiHelperBesideExe" AfterTargets="Build">
+    <PropertyGroup>
+      <_AahDll>$(TargetDir)AgentAiHelper.dll</_AahDll>
+      <_AahDll Condition="!Exists('$(_AahDll)')">$(MSBuildProjectDirectory)\..\..\CommonLibrary\Net48\Bin\$(Configuration)\net48\AgentAiHelper.dll</_AahDll>
+    </PropertyGroup>
+    <Copy SourceFiles="$(_AahDll)" DestinationFiles="$(TargetDir)AgentAiHelper.dll" SkipUnchangedFiles="false"
+          Condition="Exists('$(_AahDll)')" />
+    <Warning Text="AgentAiHelper.dll non trovato: build AgentAiHelper prima di NetPublisher."
+             Condition="!Exists('$(TargetDir)AgentAiHelper.dll')" />
+  </Target>
+  <Target Name="CopySoftStoreHelperOnPublish" AfterTargets="Publish">
+    <PropertyGroup>
+      <_SshDll>$(TargetDir)SoftStoreHelper.dll</_SshDll>
+      <_SshDll Condition="!Exists('$(_SshDll)')">$(MSBuildProjectDirectory)\..\..\CommonLibrary\Net48\SoftStoreHelper\bin\x64\$(Configuration)\net48\SoftStoreHelper.dll</_SshDll>
+      <_PublishOut Condition="'$(PublishDir)' != ''">$([System.IO.Path]::GetFullPath('$(PublishDir)'))</_PublishOut>
+    </PropertyGroup>
+    <Copy SourceFiles="$(_SshDll)" DestinationFiles="$(_PublishOut)SoftStoreHelper.dll" SkipUnchangedFiles="false"
+          Condition="Exists('$(_SshDll)') and '$(_PublishOut)' != ''" />
+  </Target>
+  <!-- Host solo win-x64: e_sqlite3 è già in root; niente albero RID linux/osx/win-* da SQLitePCLRaw. -->
+  <Target Name="RemoveSqliteMultiRidRuntimes" AfterTargets="Build;CopySqliteNativeBesideExe">
+    <RemoveDir Directories="$(TargetDir)runtimes" Condition="Exists('$(TargetDir)runtimes')" />
+  </Target>
+  <Target Name="RemoveSqliteMultiRidRuntimesOnPublish" AfterTargets="Publish;CopySoftStoreHelperOnPublish">
+    <PropertyGroup>
+      <_PublishOut Condition="'$(PublishDir)' != ''">$([System.IO.Path]::GetFullPath('$(PublishDir)'))</_PublishOut>
+    </PropertyGroup>
+    <RemoveDir Directories="$(_PublishOut)runtimes"
+               Condition="'$(_PublishOut)' != '' and Exists('$(_PublishOut)runtimes')" />
+  </Target>
+</Project>

@@ -1,0 +1,198 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Calendar (giorni, mesi, anni) - Plus -->
+  <Style x:Key="Theme.Calendar.DayButton" TargetType="CalendarDayButton">
+    <Setter Property="FontFamily" Value="{DynamicResource Theme.FontFamily}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Theme.FontSize}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Theme.Foreground}"/>
+    <Setter Property="MinWidth" Value="32"/>
+    <Setter Property="MinHeight" Value="30"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="CalendarDayButton">
+          <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1"
+                  CornerRadius="{DynamicResource Theme.CornerRadius}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Theme.HoverGradient}"/>
+            </Trigger>
+            <Trigger Property="IsToday" Value="True">
+              <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Theme.Accent}"/>
+            </Trigger>
+            <Trigger Property="IsInactive" Value="True">
+              <Setter Property="Foreground" Value="{DynamicResource Theme.DisabledForeground}"/>
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Theme.AccentGradient}"/>
+              <Setter Property="Foreground" Value="{DynamicResource Theme.AccentForeground}"/>
+            </Trigger>
+            <Trigger Property="IsBlackedOut" Value="True">
+              <Setter Property="Opacity" Value="0.4"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.4"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="Theme.Calendar.Button" TargetType="CalendarButton">
+    <Setter Property="FontFamily" Value="{DynamicResource Theme.FontFamily}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Theme.FontSize}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Theme.Foreground}"/>
+    <Setter Property="MinWidth" Value="40"/>
+    <Setter Property="MinHeight" Value="34"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="CalendarButton">
+          <Border x:Name="Bd" Background="Transparent" CornerRadius="{DynamicResource Theme.CornerRadius}"
+                  SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Theme.HoverGradient}"/>
+            </Trigger>
+            <Trigger Property="IsInactive" Value="True">
+              <Setter Property="Foreground" Value="{DynamicResource Theme.DisabledForeground}"/>
+            </Trigger>
+            <Trigger Property="HasSelectedDays" Value="True">
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Theme.AccentGradient}"/>
+              <Setter Property="Foreground" Value="{DynamicResource Theme.AccentForeground}"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="Theme.Calendar.Item" TargetType="CalendarItem">
+    <Setter Property="Padding" Value="{DynamicResource Theme.PanelPadding}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="CalendarItem">
+          <ControlTemplate.Resources>
+            <DataTemplate x:Key="{x:Static CalendarItem.DayTitleTemplateResourceKey}">
+              <TextBlock Text="{Binding}"
+                         Foreground="{DynamicResource Theme.ForegroundMuted}"
+                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </DataTemplate>
+          </ControlTemplate.Resources>
+          <Grid x:Name="PART_Root">
+            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource Theme.CornerRadius}"
+                    Padding="{TemplateBinding Padding}">
+              <Grid>
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="PART_PreviousButton" Grid.Column="0" Width="32" Height="26" MinHeight="0" Focusable="False" HorizontalAlignment="Left">
+                  <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                      <Border x:Name="Bd" Background="Transparent" CornerRadius="{DynamicResource Theme.CornerRadius}">
+                        <Path Data="M7,1 L2,6 L7,11" Stroke="{DynamicResource Theme.Foreground}" StrokeThickness="1.6"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource Theme.HoverGradient}"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.3"/></Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Button.Template>
+                </Button>
+                <Button x:Name="PART_HeaderButton" Grid.Column="1" MinHeight="0" Focusable="False" HorizontalAlignment="Center"
+                        VerticalAlignment="Center" Foreground="{DynamicResource Theme.Foreground}">
+                  <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                      <Border x:Name="Bd" Background="Transparent" CornerRadius="{DynamicResource Theme.CornerRadius}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource Theme.HoverGradient}"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{DynamicResource Theme.DisabledForeground}"/></Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Button.Template>
+                </Button>
+                <Button x:Name="PART_NextButton" Grid.Column="2" Width="32" Height="26" MinHeight="0" Focusable="False" HorizontalAlignment="Right">
+                  <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                      <Border x:Name="Bd" Background="Transparent" CornerRadius="{DynamicResource Theme.CornerRadius}">
+                        <Path Data="M2,1 L7,6 L2,11" Stroke="{DynamicResource Theme.Foreground}" StrokeThickness="1.6"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource Theme.HoverGradient}"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.3"/></Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Button.Template>
+                </Button>
+                <Grid x:Name="PART_MonthView" Grid.Row="1" Grid.ColumnSpan="3" Visibility="Visible"
+                      HorizontalAlignment="Center">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                  </Grid.RowDefinitions>
+                </Grid>
+                <Grid x:Name="PART_YearView" Grid.Row="1" Grid.ColumnSpan="3" Visibility="Hidden"
+                      HorizontalAlignment="Center">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                  </Grid.RowDefinitions>
+                </Grid>
+              </Grid>
+            </Border>
+            <Grid x:Name="PART_DisabledVisual" Visibility="Collapsed" IsHitTestVisible="False" Opacity="0.55"
+                  Background="{DynamicResource Theme.Surface}"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="Calendar">
+    <Setter Property="FontFamily" Value="{DynamicResource Theme.FontFamily}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Theme.FontSize}"/>
+    <Setter Property="Background" Value="{DynamicResource Theme.CardGradient}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Theme.Foreground}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Theme.Border}"/>
+    <Setter Property="CalendarDayButtonStyle" Value="{StaticResource Theme.Calendar.DayButton}"/>
+    <Setter Property="CalendarButtonStyle" Value="{StaticResource Theme.Calendar.Button}"/>
+    <Setter Property="CalendarItemStyle" Value="{StaticResource Theme.Calendar.Item}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Calendar">
+          <StackPanel x:Name="PART_Root" HorizontalAlignment="Center">
+            <CalendarItem x:Name="PART_CalendarItem" Background="{TemplateBinding Background}"
+                          BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                          Style="{TemplateBinding CalendarItemStyle}"/>
+          </StackPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

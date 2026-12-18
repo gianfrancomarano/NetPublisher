@@ -1,0 +1,93 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Palette Plus: guscio scuro sfumato verticale nero / blu notte + contenuti chiari, accento arancione -->
+  <SolidColorBrush x:Key="Theme.Background" Color="#E8ECF6"/>
+  <SolidColorBrush x:Key="Theme.Surface" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="Theme.Foreground" Color="#1B2233"/>
+  <SolidColorBrush x:Key="Theme.ForegroundMuted" Color="#5F6B85"/>
+  <SolidColorBrush x:Key="Theme.Border" Color="#CBD3E4"/>
+  <SolidColorBrush x:Key="Theme.Accent" Color="#1E3A8A"/>
+  <SolidColorBrush x:Key="Theme.AccentForeground" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="Theme.Hover" Color="#DCE3F3"/>
+  <SolidColorBrush x:Key="Theme.Pressed" Color="#CBD5EC"/>
+  <SolidColorBrush x:Key="Theme.Disabled" Color="#E3E8F3"/>
+  <SolidColorBrush x:Key="Theme.DisabledForeground" Color="#9AA5C0"/>
+  <SolidColorBrush x:Key="Theme.Selection" Color="#CFDDF7"/>
+  <SolidColorBrush x:Key="Theme.Error" Color="#C42B1C"/>
+  <SolidColorBrush x:Key="Theme.AccentBorder" Color="#3B82F6"/>
+  <SolidColorBrush x:Key="Theme.Panel" Color="#E8ECF6"/>
+  <SolidColorBrush x:Key="Theme.Card" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="Theme.CardBorder" Color="#DDE3F0"/>
+  <SolidColorBrush x:Key="Theme.InfoBackground" Color="#F8FAFF"/>
+  <SolidColorBrush x:Key="Theme.InfoBorder" Color="#5B84E6"/>
+  <SolidColorBrush x:Key="Theme.Shell.Background" Color="#0B1130"/>
+  <SolidColorBrush x:Key="Theme.Shell.Foreground" Color="#E8ECF8"/>
+  <SolidColorBrush x:Key="Theme.Shell.ForegroundMuted" Color="#8A94BA"/>
+  <SolidColorBrush x:Key="Theme.Shell.DisabledForeground" Color="#4A5686"/>
+  <SolidColorBrush x:Key="Theme.Shell.Border" Color="#2A3563"/>
+  <SolidColorBrush x:Key="Theme.Shell.Hover" Color="#172150"/>
+  <SolidColorBrush x:Key="Theme.Shell.Selection" Color="#2A4575"/>
+  <SolidColorBrush x:Key="Theme.Shell.Accent" Color="#F28C28"/>
+
+  <!-- Sfumature derivate dalla palette -->
+  <LinearGradientBrush x:Key="Theme.Shell.Gradient" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#000000" Offset="0.00"/>
+    <GradientStop Color="#0B1130" Offset="1.00"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Theme.Shell.HoverGradient" StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Color="#172150" Offset="0.00"/>
+    <GradientStop Color="#111940" Offset="1.00"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Theme.Shell.SelectionGradient" StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Color="#2A4575" Offset="0.00"/>
+    <GradientStop Color="#1E3059" Offset="1.00"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Theme.PanelGradient" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#F0F3F9" Offset="0.00"/>
+    <GradientStop Color="#E8ECF6" Offset="1.00"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Theme.CardGradient" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#FFFFFF" Offset="0.00"/>
+    <GradientStop Color="#F5F6FB" Offset="1.00"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Theme.ButtonGradient" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#FFFFFF" Offset="0.00"/>
+    <GradientStop Color="#F0F3F9" Offset="1.00"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Theme.ButtonHoverGradient" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#E5EAF6" Offset="0.00"/>
+    <GradientStop Color="#DCE3F3" Offset="1.00"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Theme.ButtonPressedGradient" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#BBC4D9" Offset="0.00"/>
+    <GradientStop Color="#CBD5EC" Offset="1.00"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Theme.HeaderGradient" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#FFFFFF" Offset="0.00"/>
+    <GradientStop Color="#E8ECF6" Offset="1.00"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Theme.HoverGradient" StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Color="#DCE3F3" Offset="0.00"/>
+    <GradientStop Color="#EEF1F9" Offset="1.00"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Theme.SelectionGradient" StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Color="#CFDDF7" Offset="0.00"/>
+    <GradientStop Color="#E5ECFB" Offset="1.00"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Theme.AccentGradient" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#465D9F" Offset="0.00"/>
+    <GradientStop Color="#1B347C" Offset="1.00"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Theme.AccentHoverGradient" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#5D71AB" Offset="0.00"/>
+    <GradientStop Color="#1E3A8A" Offset="1.00"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Theme.AccentPressedGradient" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#1A3379" Offset="0.00"/>
+    <GradientStop Color="#172D6C" Offset="1.00"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Theme.AccentHGradient" StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Color="#1C3783" Offset="0.00"/>
+    <GradientStop Color="#566BA7" Offset="1.00"/>
+  </LinearGradientBrush>
+</ResourceDictionary>

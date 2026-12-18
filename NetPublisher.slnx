@@ -1,0 +1,32 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="../CommonLibrary/Net48/CustomWPFControls/CustomWPFControls.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="../CommonLibrary/Net48/CustomHelpGenerate/CustomHelpGenerate.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="../SoftStore/SoftStoreAPI/SoftStoreAPI.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="../CommonLibrary/Net48/SoftStoreHelper/SoftStoreHelper.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="../CommonLibrary/Net48/SoftStoreWPFHelper/SoftStoreWPFHelper.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="../CommonLibrary/Net48/AgentAiHelper/AgentAiHelper.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="../CheckUpdate/CheckUpdateHelper/CheckUpdateHelper.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="../CheckUpdate/CheckUpdate/CheckUpdate.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="NetPublisher/NetPublisher.csproj" Id="a43c9667-47e1-4cdb-811b-f5d2b3a49ef2">
+    <Platform Project="x64" />
+  </Project>
+</Solution>

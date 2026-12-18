@@ -1,0 +1,33 @@
+<Window x:Class="NetPublisher.UI.SplashAvvioWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NetPublisher"
+        Height="260" Width="460"
+        MinHeight="240" MinWidth="420"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        ShowInTaskbar="True"
+        WindowStyle="SingleBorderWindow"
+        Icon="pack://application:,,,/Resources/app.ico">
+  <Border Style="{DynamicResource Theme.ContentPanel}" Padding="28">
+    <Border Style="{DynamicResource Theme.Card}" BorderThickness="1" Padding="24,20" VerticalAlignment="Center">
+      <StackPanel HorizontalAlignment="Stretch">
+        <TextBlock Text="NetPublisher" FontSize="22" FontWeight="SemiBold"
+                   TextAlignment="Center" HorizontalAlignment="Center"
+                   Foreground="{DynamicResource Theme.Foreground}"/>
+        <TextBlock Text="Avvio in corso" Margin="0,6,0,12"
+                   TextAlignment="Center" HorizontalAlignment="Center"
+                   Style="{DynamicResource Theme.Muted}"/>
+        <TextBlock x:Name="TxtSplashMsg" Text="Preparazione…"
+                   TextAlignment="Left" HorizontalAlignment="Stretch"
+                   TextWrapping="Wrap" Margin="0,0,0,6"
+                   Foreground="{DynamicResource Theme.Foreground}"/>
+        <TextBlock x:Name="TxtSplashPct" Text="0%"
+                   TextAlignment="Right" HorizontalAlignment="Right"
+                   Style="{DynamicResource Theme.Muted}" Margin="0,0,0,4"/>
+        <ProgressBar x:Name="BarSplash" Height="10" Minimum="0" Maximum="100" Value="0"
+                     IsIndeterminate="False" HorizontalAlignment="Stretch"/>
+      </StackPanel>
+    </Border>
+  </Border>
+</Window>

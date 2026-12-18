@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+  <!-- ===================================================================
+       Metriche CONDIVISE da tutti i temi (non dipendono dal profilo).
+       Modifica qui font, spaziature e altezze: valgono per Elegante, Dark, Plus e System.
+       =================================================================== -->
+
+  <!-- Forma -->
+  <CornerRadius x:Key="Theme.CornerRadius">6</CornerRadius>
+
+  <!-- Tipografia standard -->
+  <FontFamily x:Key="Theme.FontFamily">Segoe UI</FontFamily>
+  <sys:Double x:Key="Theme.FontSize">14</sys:Double>
+
+  <!-- Altezza standard dei controlli di input e dei pulsanti
+       (Button, ToggleButton, TextBox, PasswordBox, ComboBox, DatePicker) -->
+  <sys:Double x:Key="Theme.ControlHeight">32</sys:Double>
+
+  <!-- Padding -->
+  <Thickness x:Key="Theme.ControlPadding">10,4,10,4</Thickness>   <!-- Button, TextBox, PasswordBox, DatePicker, RichTextBox -->
+  <Thickness x:Key="Theme.ComboBoxPadding">12,4,12,4</Thickness>  <!-- ComboBox: come TextBox; freccia in colonna dedicata -->
+  <Thickness x:Key="Theme.CheckPadding">8,0,0,0</Thickness>       <!-- CheckBox, RadioButton: distanza casella/testo -->
+  <Thickness x:Key="Theme.ItemPadding">10,6,10,6</Thickness>      <!-- elementi di liste, combo, menu -->
+  <Thickness x:Key="Theme.TreeItemPadding">6,4,6,4</Thickness>    <!-- TreeViewItem -->
+  <Thickness x:Key="Theme.RowPadding">0,6,0,6</Thickness>         <!-- righe ListView con GridView -->
+  <Thickness x:Key="Theme.CellPadding">10,6,10,6</Thickness>      <!-- celle e intestazioni di DataGrid / GridView -->
+  <Thickness x:Key="Theme.ListPadding">2</Thickness>              <!-- bordo interno di ListBox, ListView, TreeView -->
+  <Thickness x:Key="Theme.PanelPadding">12</Thickness>            <!-- GroupBox, Expander, TabControl, Calendar -->
+  <Thickness x:Key="Theme.TabPadding">16,8,16,8</Thickness>       <!-- intestazioni delle schede -->
+  <Thickness x:Key="Theme.BarPadding">6,3,6,3</Thickness>         <!-- Menu, ToolBar, StatusBar -->
+  <Thickness x:Key="Theme.MenuPadding">0,4,0,4</Thickness>        <!-- ContextMenu -->
+  <Thickness x:Key="Theme.TipPadding">8,5,8,5</Thickness>         <!-- ToolTip -->
+
+</ResourceDictionary>

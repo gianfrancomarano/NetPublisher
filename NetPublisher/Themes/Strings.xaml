@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <sys:String x:Key="ExcludeLegendText" xml:space="preserve">• Una riga = un pattern sul path locale della cartella publish (non remoto); senza / iniziale.
+• Wildcard: * un livello; ** anche sottocartelle; ? un singolo carattere.
+• Il match vale sul path relativo o sul nome file.
+• Esempi: *.pdb · Templates/** · libs/mio.zip
+• Le liste «Escludi» di FTP (Full) e FTP (Zip) sono indipendenti.
+• Per FTP (Zip): il file .zip inviato al server si crea in %TEMP%\NetPublisher\… e non modifica la cartella publish.</sys:String>
+</ResourceDictionary>

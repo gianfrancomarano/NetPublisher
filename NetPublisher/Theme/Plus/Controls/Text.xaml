@@ -1,0 +1,29 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Label / Hyperlink / TextBlock Muted - Plus -->
+  <Style TargetType="Label">
+    <Setter Property="FontFamily" Value="{DynamicResource Theme.FontFamily}"/>
+    <Setter Property="FontSize" Value="{DynamicResource Theme.FontSize}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Theme.Foreground}"/>
+    <Style.Triggers>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Foreground" Value="{DynamicResource Theme.DisabledForeground}"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style TargetType="Hyperlink">
+    <Setter Property="Foreground" Value="{DynamicResource Theme.Accent}"/>
+    <Setter Property="TextDecorations" Value="None"/>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="TextDecorations" Value="Underline"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <!-- Stile con chiave per testo secondario: Style="{DynamicResource Theme.Muted}" -->
+  <Style x:Key="Theme.Muted" TargetType="TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Theme.ForegroundMuted}"/>
+  </Style>
+</ResourceDictionary>
